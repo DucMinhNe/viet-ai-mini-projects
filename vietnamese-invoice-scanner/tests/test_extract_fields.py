@@ -118,6 +118,49 @@ class ExtractFieldsTests(unittest.TestCase):
         fields = invoice_main.extract_fields(text)
         self.assertEqual(fields["tax_code"], "0101234567890")
 
+    def test_compound_total_payment_labels_are_extracted(self):
+        text = (
+            "Công ty Cổ phần Dịch vụ Số\n"
+            "Mã số thuế: 0101234567\n"
+            "Số hóa đơn: HD-2026-0789\n"
+            "Ngày: 29/11/2026\n"
+            "Tổng cộng tiền thanh toán: 2.500.000 VND\n"
+        )
+        fields = invoice_main.extract_fields(text)
+        self.assertEqual(fields["total_vnd"], 2500000)
+
+        text2 = (
+            "Công ty Cổ phần Dịch vụ Số\n"
+            "Mã số thuế: 0101234567\n"
+            "Số hóa đơn: HD-2026-0789\n"
+            "Ngày: 29/11/2026\n"
+            "Tổng tiền thanh toán: 1.850.000 VND\n"
+        )
+        fields2 = invoice_main.extract_fields(text2)
+        self.assertEqual(fields2["total_vnd"], 1850000)
+
+    def test_invoice_date_labels_with_lap_xuat_ky_are_extracted(self):
+        text = (
+            "Công ty TNHH Giải Pháp Công Nghệ\n"
+            "Mã số thuế: 0312345678\n"
+            "Số hóa đơn: HD-2026-1129\n"
+            "Ngày lập: 29/11/2026\n"
+            "Tổng cộng: 1.000.000 VND\n"
+        )
+        fields = invoice_main.extract_fields(text)
+        self.assertEqual(fields["date"], "29/11/2026")
+
+        text2 = (
+            "Công ty TNHH Giải Pháp Công Nghệ\n"
+            "Mã số thuế: 0312345678\n"
+            "Số hóa đơn: HD-2026-1129\n"
+            "Ngày hóa đơn: 29.11.2026\n"
+            "Tổng cộng: 1.000.000 VND\n"
+        )
+        fields2 = invoice_main.extract_fields(text2)
+        self.assertEqual(fields2["date"], "29.11.2026")
+
+
 
 if __name__ == "__main__":
     unittest.main()
