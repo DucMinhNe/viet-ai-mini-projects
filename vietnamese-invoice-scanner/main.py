@@ -12,8 +12,8 @@ DEFAULT_PATH = (
 
 
 FIELD_PATTERNS = {
-    "tax_code": re.compile(r"(?:ma so thue|mst|tax code)\s*[:\-]?\s*([0-9]{13}|[0-9]{10}(?:\s*-\s*[0-9]{3})?)", re.I),
-    "invoice_number": re.compile(r"(?:so hoa don|invoice no|invoice number)\s*[:\-]?\s*([A-Z0-9\-]+)", re.I),
+    "tax_code": re.compile(r"(?:ma so thue(?:\s*(?:/|\()\s*tax code\s*\)?)?|m\.?s\.?t(?:\s*(?:/|\()\s*tax code\s*\)?)?|tax code)\s*[:\-]?\s*([0-9]{13}|[0-9]{10}(?:\s*-\s*[0-9]{3})?)", re.I),
+    "invoice_number": re.compile(r"(?:so hoa don(?:\s*[:\-]|\s+)|\bso\s*h\.?d\.?\s*[:\-]|\bso\s*\(\s*no\.?\s*\)\s*[:\-]|\b(?:invoice no\.?|invoice number)(?:\s*[:\-]|\s+)|\b(?:no\.?|so)\s*[:\-])\s*([A-Z0-9\-]+)", re.I),
     "date": re.compile(r"(?:ngay(?: lap(?: hoa don)?| xuat| hoa don| ky)?|invoice date|date)\s*[:\-]?\s*(\d{1,2}\s+thang\s+\d{1,2}\s+nam\s+\d{4}|\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}|\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{4})", re.I),
     "total_vnd": re.compile(r"(?:tong cong tien thanh toan|tong tien thanh toan|tong cong thanh toan|tong cong tien|tong thanh toan|tong cong|tong tien|thanh tien|total|thanh toan)\s*[:\-]?\s*([0-9][0-9\., ]*)", re.I),
 }

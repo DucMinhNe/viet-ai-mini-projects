@@ -160,6 +160,59 @@ class ExtractFieldsTests(unittest.TestCase):
         fields2 = invoice_main.extract_fields(text2)
         self.assertEqual(fields2["date"], "29.11.2026")
 
+    def test_bilingual_and_dotted_tax_code_are_extracted(self):
+        text = (
+            "Công ty TNHH Dịch vụ Mạng\n"
+            "Mã số thuế (Tax code): 0312345678\n"
+            "Số hóa đơn: HD-2026-1130\n"
+            "Ngày: 30/11/2026\n"
+            "Tổng cộng: 1.200.000 VND\n"
+        )
+        fields = invoice_main.extract_fields(text)
+        self.assertEqual(fields["tax_code"], "0312345678")
+
+        text2 = (
+            "Công ty Cổ phần Thương mại\n"
+            "M.S.T: 0101234567-002\n"
+            "Số hóa đơn: HD-8888\n"
+            "Ngày: 30/11/2026\n"
+            "Tổng cộng: 2.000.000 VND\n"
+        )
+        fields2 = invoice_main.extract_fields(text2)
+        self.assertEqual(fields2["tax_code"], "0101234567-002")
+
+    def test_statutory_and_short_invoice_number_prefixes_are_extracted(self):
+        text = (
+            "Công ty TNHH Dịch vụ Mạng\n"
+            "Mã số thuế: 0312345678\n"
+            "Số: 00001234\n"
+            "Ngày: 30/11/2026\n"
+            "Tổng cộng: 1.200.000 VND\n"
+        )
+        fields = invoice_main.extract_fields(text)
+        self.assertEqual(fields["invoice_number"], "00001234")
+
+        text2 = (
+            "Công ty Cổ phần Thương mại\n"
+            "Mã số thuế: 0101234567\n"
+            "Số HĐ: HD-8888\n"
+            "Ngày: 30/11/2026\n"
+            "Tổng cộng: 2.000.000 VND\n"
+        )
+        fields2 = invoice_main.extract_fields(text2)
+        self.assertEqual(fields2["invoice_number"], "HD-8888")
+
+        text3 = (
+            "Công ty TNHH Dịch vụ Quốc tế\n"
+            "Mã số thuế: 0101234567\n"
+            "Số (No.): 00009999\n"
+            "Ngày: 30/11/2026\n"
+            "Tổng cộng: 500.000 VND\n"
+        )
+        fields3 = invoice_main.extract_fields(text3)
+        self.assertEqual(fields3["invoice_number"], "00009999")
+
+
 
 
 if __name__ == "__main__":
